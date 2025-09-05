@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        #main {
+            width: 200px;
+            margin: auto;
+            text-align: center;
+        }
+        input {
+            width: 180px;
+            height: 40px;
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+        button {
+            width: 40px;
+            height: 40px;
+            margin: 3px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+     <div id="main">
+        <!-- Yeh input box add karna zaroori tha -->
+        <input type="text" id="display" readonly> 
+        <br>
+
+        <button class="btn_Num" onclick="Calculater(7)">7</button>
+        <button class="btn_Num" onclick="Calculater(8)">8</button>
+        <button class="btn_Num" onclick="Calculater(9)">9</button>
+        <button class="btn_Operator" onclick="Calculater('+')">+</button>
+        <br>
+        <button class="btn_Num" onclick="Calculater(4)">4</button>
+        <button class="btn_Num" onclick="Calculater(5)">5</button>
+        <button class="btn_Num" onclick="Calculater(6)">6</button>
+        <button class="btn_Operator" onclick="Calculater('-')">-</button>
+        <br>
+        <button class="btn_Num" onclick="Calculater(1)">1</button>
+        <button class="btn_Num" onclick="Calculater(2)">2</button>
+        <button class="btn_Num" onclick="Calculater(3)">3</button>
+        <button class="btn_Operator" onclick="Calculater('*')">x</button>
+        <br>
+        <button class="btn_Operator" onclick="Calculater('/')">/</button>
+        <button class="btn_Num" onclick="Calculater(0)">0</button>
+        <button class="btn_Operator" onclick="Calculater('.')">.</button>
+        <button class="btn_Operator" onclick="Calculate()">=</button>
+        <br>
+        <button style="width: 100%;" onclick="Clear()">C</button>
+    </div> 
+
+    <script>
+        function Calculater(value) {
+            document.getElementById("display").value += value;
+        }
+
+        function Calculate() {
+            try {
+                let result = eval(document.getElementById("display").value);
+                document.getElementById("display").value = result;
+            } catch (error) {
+                document.getElementById("display").value = "Error";
+            }
+        }
+
+        function Clear() {
+            document.getElementById("display").value = "";
+        }
+    </script>
+</body>
+</html>
